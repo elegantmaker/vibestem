@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VIBESTEM
 
-## Getting Started
+> Explore. Experiment. Understand. Engineer.
 
-First, run the development server:
+A premium, multilingual STEM learning platform for grades 8–11. Secure Google
+sign-in, a real student dashboard, and instant switching between English,
+Uzbek, and Russian.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Live demo:** https://vibestem.vercel.app
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS
+- Supabase (PostgreSQL + Google OAuth + Row Level Security)
+- Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What It Does
 
-## Learn More
+- Google sign-in with automatic profile creation
+- Protected routes — the student area is locked behind authentication
+- Three-language interface (EN / UZ / RU)
+- Fully responsive (desktop and mobile)
 
-To learn more about Next.js, take a look at the following resources:
+## Run It Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    git clone https://github.com/elegantmaker/vibestem.git
+    cd vibestem
+    npm install
+    npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Add a `.env.local` file with your Supabase URL and anon key.
 
-## Deploy on Vercel
+## What I Learned
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The site ran fine in dev but failed Vercel's production build on a
+TypeScript type mismatch in the i18n files. It taught me that a passing dev
+server is not proof the production build will pass — you have to run the
+build locally too.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Built by Asadbek Tursunboyev · elegantmeadowl@gmail.com
