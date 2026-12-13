@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background-color: #05070D;
+  color: #E5E7EB;
+  -webkit-font-smoothing: antialiased;
+}
+body { font-family: 'Inter', system-ui, sans-serif; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-hero-gradient {
+  background-image:
+    radial-gradient(ellipse at top, rgba(59,130,246,0.15), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(139,92,246,0.12), transparent 60%);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0A0F1C; }
+::-webkit-scrollbar-thumb { background: #243049; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
