@@ -3,8 +3,8 @@ import uz from './uz';
 import ru from './ru';
 import type { SupportedLanguage } from '@/types';
 
-export const dictionaries = { en, uz, ru } as const;
-export type Dictionary = typeof en;
+export const dictionaries = { en, uz, ru };
+export type Dictionary = Record<string, any>;
 
 export function getDictionary(lang: SupportedLanguage): Dictionary {
   return dictionaries[lang] ?? en;
