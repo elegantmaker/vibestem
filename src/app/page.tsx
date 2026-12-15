@@ -1,8 +1,6 @@
 import { PublicHeader } from '@/components/landing/PublicHeader';
 import { Hero } from '@/components/landing/Hero';
 import { Features } from '@/components/landing/Features';
-import { Subjects } from '@/components/landing/Subjects';
-import { LabPreview } from '@/components/landing/LabPreview';
 import { WhyVibestem } from '@/components/landing/WhyVibestem';
 import { PublicFooter } from '@/components/landing/PublicFooter';
 
@@ -15,8 +13,6 @@ export default function HomePage() {
         <PublicHeader />
         <Hero />
         <Features />
-        <Subjects />
-        <LabPreview />
         <WhyVibestem />
         <PublicFooter />
       </div>

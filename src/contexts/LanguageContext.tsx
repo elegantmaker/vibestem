@@ -16,23 +16,37 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<SupportedLanguage>('en');
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as SupportedLanguage | null;
       if (stored && ['en', 'uz', 'ru'].includes(stored)) {
         setLanguageState(stored);
+        document.documentElement.lang = stored;
       }
-    } catch { /* localStorage unavailable */ }
+    } catch {
+      /* localStorage unavailable */
+    } finally {
+      setHydrated(true);
+    }
   }, []);
 
   const setLanguage = useCallback((lang: SupportedLanguage) => {
     setLanguageState(lang);
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* ignore */
+    }
     document.documentElement.lang = lang;
   }, []);
 
-  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  useEffect(() => {
+    if (hydrated) {
+      document.documentElement.lang = language;
+    }
+  }, [language, hydrated]);
 
   const t = useMemo(() => getDictionary(language), [language]);
   const value = useMemo(() => ({ language, setLanguage, t }), [language, setLanguage, t]);

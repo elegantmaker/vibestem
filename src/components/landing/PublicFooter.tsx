@@ -37,7 +37,7 @@ export function PublicFooter() {
           </div>
         </div>
         <div className="mt-10 border-t border-white/5 pt-6 text-center text-xs text-white/40">
-          © {new Date().getFullYear()} VIBESTEM. {t.landing.footerRights}
+          © 2026 VIBESTEM. {t.landing.footerRights}
         </div>
       </div>
     </footer>
