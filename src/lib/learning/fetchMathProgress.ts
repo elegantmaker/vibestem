@@ -11,9 +11,12 @@ export type MathProgressMap = Record<string, MathProgressEntry>;
 
 /**
  * Loads the current user's module progress for Mathematics.
- * Ensures every math module has a row for the user first (via the
- * bootstrap_math_progress RPC), then returns a lookup map keyed
- * by module id.
+ *
+ * NOTE: This no longer calls the `bootstrap_math_progress` RPC.
+ * The RPC is now called ONCE when a user signs in (see /auth/callback),
+ * so it's not on every page load. If the user somehow has no rows
+ * (e.g. signed up before this change), they simply show no progress
+ * until their next sign-in.
  */
 export async function loadMathProgressServer(): Promise<MathProgressMap> {
   const supabase = await createClient();
@@ -21,11 +24,9 @@ export async function loadMathProgressServer(): Promise<MathProgressMap> {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return {};
 
-  await supabase.rpc('bootstrap_math_progress');
-
   const { data, error } = await supabase
     .from('user_module_progress')
-    .select('module_id, progress, status, learning_modules!inner(subject_id)')
+    .select('module_id, progress, status')
     .eq('user_id', user.id);
 
   if (error || !data) return {};

@@ -1,3 +1,4 @@
+import { unstable_cache } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import type { SupportedLanguage } from '@/types';
 
@@ -44,11 +45,8 @@ function formatDuration(minutes: number): string {
   return h ? `${h}h ${m.toString().padStart(2, '0')}m` : `${m}m`;
 }
 
-/**
- * Loads all learning modules (all subjects) with all three languages
- * on the server. Call from a server component only.
- */
-export async function loadAllModulesServer(): Promise<ServerModulesBySubject> {
+/** Raw uncached fetch — only runs when the cache is cold or expired. */
+async function fetchModulesFromDb(): Promise<ServerModulesBySubject> {
   const supabase = await createClient();
 
   const { data: subjects, error: subErr } = await supabase
@@ -93,4 +91,28 @@ export async function loadAllModulesServer(): Promise<ServerModulesBySubject> {
     });
   }
   return out;
+}
+
+/**
+ * Cached version — modules + subjects barely ever change, so we cache
+ * the result for 1 hour. First request after expiry hits Supabase;
+ * every other request within the hour is instant.
+ *
+ * Cache tag: `learning-modules` — call `revalidateTag('learning-modules')`
+ * from anywhere if you ever want to invalidate manually.
+ */
+const getCachedModules = unstable_cache(
+  fetchModulesFromDb,
+  ['learning-modules-all'],
+  {
+    revalidate: 60 * 60, // 1 hour
+    tags: ['learning-modules']
+  }
+);
+
+/**
+ * Public entry point. Same signature as before — no changes at call sites.
+ */
+export async function loadAllModulesServer(): Promise<ServerModulesBySubject> {
+  return getCachedModules();
 }
